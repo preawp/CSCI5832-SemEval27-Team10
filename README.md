@@ -2,4 +2,4 @@
 
 Team members: Pimpisut Puttipongkawin, Ariana Sanchez
 
-Task: 8 - StereoQueerEval subtask A
+Task: 8 - StereoQueerEval subtask A : https://stereoqueereval.github.io
