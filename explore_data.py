@@ -1,63 +1,82 @@
 
+# test test 
+#StereoQueerEval_id, yt_title, yt_description, yt_comment, stereotype(yes, no), hate_speech(no, yes_implicit, yes_explicit), target
+
 import pandas as pd
-from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+pd.set_option("display.max_columns", None)
 
-analyzer = SentimentIntensityAnalyzer()
+#english 
+data_eng = pd.read_csv("StereoQueerEval_training/StereoQueerEval_EN_training.tsv", sep="\t")
 
-languages = ["EN", "IT", "NL"]
+#italian 
+data_it = pd.read_csv("StereoQueerEval_training/StereoQueerEval_IT_training.tsv", sep="\t")
 
-for lang in languages:
-    path = f"StereoQueerEval_training/StereoQueerEval_{lang}_training.tsv"
-    df = pd.read_csv(path, sep="\t")
+#dutch 
+data_nl = pd.read_csv("StereoQueerEval_training/StereoQueerEval_NL_training.tsv", sep="\t")
 
-    print(f"\n===== {lang} =====")
-    print(f"Total samples: {len(df)}")
+#count number of row
+print("EN:", len(data_eng))
+print("IT:", len(data_it))
+print("NL:", len(data_nl))
 
-    print("\nStereotype distribution:")
-    print(df["stereotype"].value_counts())
+#stereotype distribution
+print("EN:" , data_eng["stereotype"].value_counts())
+print("IT:",data_it["stereotype"].value_counts())
+print("NL:",data_nl["stereotype"].value_counts())
 
-    print("\nClass percentages:")
-    print(df["stereotype"].value_counts(normalize=True) * 100)
+#checking missing values, no missing values
+print(data_eng.isnull().sum())
+print(data_it.isnull().sum())
+print(data_nl.isnull().sum())
 
-    print("\nMissing values:")
-    print(df.isnull().sum())
+#text features 
+#does comments with steoreotypes tend to be longer than the one that aren't?
 
-    # text features
-    df["char_count"] = df["yt_comment"].str.len()
-    df["word_count"] = df["yt_comment"].str.split().str.len()
-    df["exclamation_count"] = df["yt_comment"].str.count("!")
-    df["question_count"] = df["yt_comment"].str.count(r"\?")
-    df["uppercase_count"] = df["yt_comment"].str.count(r"[A-Z]")
+#count characters in each comment
+data_eng["char_count"] = data_eng["yt_comment"].str.len()
+data_it["char_count"] = data_it["yt_comment"].str.len()
+data_nl["char_count"] = data_nl["yt_comment"].str.len()
 
-    # sentiment for EN only
-    if lang == "EN":
-        sentiment = df["yt_comment"].apply(analyzer.polarity_scores)
+#count words
+data_eng["word_count"] = data_eng["yt_comment"].str.split().str.len()
+data_it["word_count"] = data_it["yt_comment"].str.split().str.len()
+data_nl["word_count"] = data_nl["yt_comment"].str.split().str.len()
 
-        df["positive"] = sentiment.apply(lambda x: x["pos"])
-        df["negative"] = sentiment.apply(lambda x: x["neg"])
-        df["neutral"] = sentiment.apply(lambda x: x["neu"])
-        df["compound"] = sentiment.apply(lambda x: x["compound"])
+#count uppercase letters
+data_eng["uppercase_count"] = data_eng["yt_comment"].str.count("[A-Z]")
+data_it["uppercase_count"] = data_it["yt_comment"].str.count("[A-Z]")
+data_nl["uppercase_count"] = data_nl["yt_comment"].str.count("[A-Z]")
 
-        print("\nAverage sentiment scores:")
-        print(df.groupby("stereotype")[
-            ["positive", "negative", "neutral", "compound"]
-        ].mean().round(3).to_string())
+#count lowercase letters
+data_eng["lowercase_count"] = data_eng["yt_comment"].str.count("[a-z]")
+data_it["lowercase_count"] = data_it["yt_comment"].str.count("[a-z]")
+data_nl["lowercase_count"] = data_nl["yt_comment"].str.count("[a-z]")
 
-    print("\nAverage text features:")
-    print(df.groupby("stereotype")[
-        ["char_count", "word_count", "exclamation_count",
-         "question_count", "uppercase_count"]
-    ].mean().round(3).to_string())
+#count exclamation marks
+data_eng["exclamation_count"] = data_eng["yt_comment"].str.count("!")
+data_it["exclamation_count"] = data_it["yt_comment"].str.count("!")
+data_nl["exclamation_count"] = data_nl["yt_comment"].str.count("!")
+
+#count question marks
+data_eng["question_count"] = data_eng["yt_comment"].str.count(r"\?")
+data_it["question_count"] = data_it["yt_comment"].str.count(r"\?")
+data_nl["question_count"] = data_nl["yt_comment"].str.count(r"\?")
 
 
-# Results:
-# EN: 2989 samples (55.6% no, 44.4% yes)
-# IT: 2400 samples(73% no, 27% yes)
-# NL: 2238 samples (61.2% no, 38.8% yes)
-# More no than yes in all languages, especially IT
-# No missing values
+print(data_eng[["char_count", "word_count", "uppercase_count", "lowercase_count", "exclamation_count", "question_count"]].head())
+print(data_it[["char_count", "word_count", "uppercase_count", "lowercase_count", "exclamation_count", "question_count"]].head())
+print(data_nl[["char_count", "word_count", "uppercase_count", "lowercase_count", "exclamation_count", "question_count"]].head())
 
-# Text feature results:
-# Stereotype comments tend to be longer in all 3 languages
-# More question marks and uppercase letters on average.
-# Not much difference in exclamation marks
+#sensimental score, removed bc doesn't work well for italian and dutch
+#from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+#sentiment_analyzer = SentimentIntensityAnalyzer()
+
+#compare features for yes and no
+print("EN:", data_eng.groupby("stereotype").mean(numeric_only=True))
+print("IT:", data_it.groupby("stereotype").mean(numeric_only=True))
+print("NL:", data_nl.groupby("stereotype").mean(numeric_only=True))
+
+#notes
+#stereotype comments tend to be longer in every language 
+#exclaimation marks not really matter so might excluded that 
+#we will include char_count, question_count for now* 
