@@ -2,41 +2,42 @@
 import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
 
-# EN first
-df = pd.read_csv(
-    "StereoQueerEval_training/StereoQueerEval_EN_training.tsv",
-    sep="\t"
-)
+#80% training and 20% validation data
 
-# split by video context
-groups = df.groupby(["yt_title", "yt_description"]).ngroup()
+#english 
+data_eng = pd.read_csv("StereoQueerEval_training/StereoQueerEval_EN_training.tsv", sep="\t")
+#italian 
+data_it = pd.read_csv("StereoQueerEval_training/StereoQueerEval_IT_training.tsv", sep="\t")
+#dutch 
+data_nl = pd.read_csv("StereoQueerEval_training/StereoQueerEval_NL_training.tsv", sep="\t")
 
-splitter = GroupShuffleSplit(
-    n_splits=1,
-    test_size=0.2,
-    random_state=42
-)
 
-train_idx, val_idx = next(splitter.split(df, groups=groups))
+#group them based on belong to which videos, so we can test it on unseen vids 
+groups_eng = data_eng.groupby(["yt_title", "yt_description"]).ngroup()
+groups_it = data_it.groupby(["yt_title", "yt_description"]).ngroup()
+groups_nl = data_nl.groupby(["yt_title", "yt_description"]).ngroup()
 
-train_df = df.iloc[train_idx]
-val_df = df.iloc[val_idx]
+splitter = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42)
 
-print("Training samples:", len(train_df))
-print("Validation samples:", len(val_df))
+train_eng_idx, val_eng_idx = next(splitter.split(data_eng, groups=groups_eng))
+train_it_idx, val_it_idx = next(splitter.split(data_it, groups= groups_it))
+train_nl_idx, val_nl_idx = next(splitter.split(data_nl, groups =groups_nl))
 
-print("\nTraining label distribution:")
-print(train_df["stereotype"].value_counts())
+#training and validation data
+train_eng = data_eng.iloc[train_eng_idx]
+val_eng = data_eng.iloc[val_eng_idx]
 
-print("\nValidation label distribution:")
-print(val_df["stereotype"].value_counts())
+train_it = data_it.iloc[train_it_idx]
+val_it = data_it.iloc[val_it_idx]
 
-# check video overlap
-train_videos = set(zip(train_df["yt_title"], train_df["yt_description"]))
-val_videos = set(zip(val_df["yt_title"], val_df["yt_description"]))
+train_nl = data_nl.iloc[train_nl_idx]
+val_nl = data_nl.iloc[val_nl_idx]
 
-overlap = train_videos.intersection(val_videos)
+print("EN training:", len(train_eng))
+print("EN validation:", len(val_eng))
 
-print("\nUnique training video contexts:", len(train_videos))
-print("Unique validation video contexts:", len(val_videos))
-print("Overlapping video contexts:", len(overlap))
+print("IT training:", len(train_it))
+print("IT validation:", len(val_it))
+
+print("NL training:", len(train_nl))
+print("NL validation:", len(val_nl))
