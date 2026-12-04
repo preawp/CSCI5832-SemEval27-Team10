@@ -1,15 +1,16 @@
+
 import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
 
-#Eng first
+# EN first
 df = pd.read_csv(
     "StereoQueerEval_training/StereoQueerEval_EN_training.tsv",
     sep="\t"
 )
-# Group comments by video context
+
+# split by video context
 groups = df.groupby(["yt_title", "yt_description"]).ngroup()
 
-# Split data by video context
 splitter = GroupShuffleSplit(
     n_splits=1,
     test_size=0.2,
@@ -30,12 +31,7 @@ print(train_df["stereotype"].value_counts())
 print("\nValidation label distribution:")
 print(val_df["stereotype"].value_counts())
 
-# Results (EN):
-# Training: 2391 samples
-# Validation: 598 samples
-# Both sets have similar label distributions.
-# Check if video contexts overlap between training and validation
-
+# check video overlap
 train_videos = set(zip(train_df["yt_title"], train_df["yt_description"]))
 val_videos = set(zip(val_df["yt_title"], val_df["yt_description"]))
 
