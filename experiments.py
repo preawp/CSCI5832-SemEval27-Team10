@@ -6,15 +6,9 @@ from sklearn.metrics import f1_score, classification_report
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 #choose language for training and validation
-
-#english
-#from prepare_data import train_eng as train_df, val_eng as val_df, test_eng as test_df
-
-#italian
-from prepare_data import train_it as train_df, val_it as val_df, test_it as test_df
-
-#dutch
-#from prepare_data import train_nl as train_df, val_nl as val_df, test_nl as test_df
+from prepare_data import train_nl as train_df
+from prepare_data import val_nl as val_df
+from prepare_data import test_nl as test_df
 
 #sota open source model in 4B league, recent model of qwen
 #decision model -> as percent, sum as 1 , prev model is causal
@@ -208,6 +202,8 @@ def extract_features(comment):
 
 #4. train Qwen w/o features
 
+#4. train Qwen w/o features
+
 torch.manual_seed(42)
 
 tokenizer = AutoTokenizer.from_pretrained(model_name)
@@ -244,6 +240,12 @@ optimizer = torch.optim.AdamW(
 
 epochs = 1
 
+#early stopping
+best_score = -1
+patience = 3
+no_improvement = 0
+best_epoch = 0
+
 #training
 for epoch in range(epochs):
 
@@ -258,7 +260,6 @@ for epoch in range(epochs):
 
     for i, (_, row) in enumerate(shuffled_train.iterrows()):
 
-        
         comment = row["yt_comment"]
         label = label_map[row["stereotype"]]
 
@@ -269,7 +270,7 @@ for epoch in range(epochs):
             max_length=256
         ).to(device)
 
-        #tokenize token and stereotyoes load to tensor 
+        #tokenize token and stereotyoes load to tensor
         labels = torch.tensor([label]).to(device)
 
         #pretrain
@@ -292,6 +293,7 @@ for epoch in range(epochs):
             max_norm=1.0,
             error_if_nonfinite=True
         )
+
         #update optimizer next epoch will be better
         optimizer.step()
 
@@ -300,93 +302,155 @@ for epoch in range(epochs):
 
         if (i + 1) % 100 == 0:
             print(
-                "Training:", i + 1, "/", len(train_df),
+                "Epoch:", epoch + 1,
+                "| Training:", i + 1, "/", len(train_df),
                 "| Average loss:", round(total_loss / (i + 1), 4)
             )
 
     print("Epoch:", epoch + 1)
     print("Average loss:", total_loss / len(train_df))
 
+    #validation
+    model.eval()
 
-#validation
-model.eval()
+    predictions = []
+    true_labels = []
 
-predictions = []
-true_labels = []
+    for _, row in val_df.iterrows():
 
-for _, row in val_df.iterrows():
+        inputs = tokenizer(
+            row["yt_comment"],
+            return_tensors="pt",
+            truncation=True,
+            max_length=256
+        ).to(device)
 
-    inputs = tokenizer(
-        row["yt_comment"],
-        return_tensors="pt",
-        truncation=True,
-        max_length=256
-    ).to(device)
+        with torch.no_grad():
+            outputs = model(**inputs)
 
-    with torch.no_grad():
-        outputs = model(**inputs)
+        if not torch.isfinite(outputs.logits).all():
+            raise RuntimeError("Invalid validation output")
 
-    if not torch.isfinite(outputs.logits).all():
-        raise RuntimeError("Invalid validation output")
+        prediction = outputs.logits.argmax(dim=1).item()
 
-    prediction = outputs.logits.argmax(dim=1).item()
+        predictions.append(reverse_label_map[prediction])
+        true_labels.append(row["stereotype"])
 
-    predictions.append(reverse_label_map[prediction])
-    true_labels.append(row["stereotype"])
+    #evaluation
+    score = f1_score(
+        true_labels,
+        predictions,
+        labels=["yes", "no"],
+        average="macro",
+        zero_division=0
+    )
+
+    print("\nEpoch:", epoch + 1)
+    print("Validation Macro F1:", score)
+    print(classification_report(true_labels, predictions, zero_division=0))
+
+    #save the best classification layer
+    if score > best_score:
+        best_score = score
+        best_epoch = epoch + 1
+        no_improvement = 0
+
+        torch.save(
+            model.score.state_dict(),
+            "best_dutch_head.pt"
+        )
+
+        print("Best model saved")
+
+    else:
+        no_improvement += 1
+        print("No improvement:", no_improvement)
+
+    #stop if validation score does not improve
+    if no_improvement >= patience:
+        print("Early stopping")
+        break
 
 
-#evaluation
-score = f1_score(
-    true_labels,
-    predictions,
-    labels=["yes", "no"],
-    average="macro",
-    zero_division=0
+#load the best classification layer
+model.score.load_state_dict(
+    torch.load("best_dutch_head.pt", map_location=device)
 )
 
-print("\nTrained Qwen w/o features Macro F1:", score)
-print(classification_report(true_labels, predictions, zero_division=0))
+print("\nBest epoch:", best_epoch)
+print("Best validation Macro F1:", best_score)
+
 
 #test
 model.eval()
 
-test_predictions = []
-test_labels = []
+#test each language separately
+test_sets = {
+    "Dutch": test_df
+}
 
-for _, row in test_df.iterrows():
+for language, data in test_sets.items():
 
-    inputs = tokenizer(
-        row["yt_comment"],
-        return_tensors="pt",
-        truncation=True,
-        max_length=256
-    ).to(device)
+    test_predictions = []
+    test_labels = []
 
-    with torch.no_grad():
-        outputs = model(**inputs)
+    for _, row in data.iterrows():
 
-    prediction = outputs.logits.argmax(dim=1).item()
+        inputs = tokenizer(
+            row["yt_comment"],
+            return_tensors="pt",
+            truncation=True,
+            max_length=256
+        ).to(device)
 
-    test_predictions.append(reverse_label_map[prediction])
-    test_labels.append(row["stereotype"])
+        with torch.no_grad():
+            outputs = model(**inputs)
 
-#test evaluation
-test_score = f1_score(
-    test_labels,
-    test_predictions,
-    labels=["yes", "no"],
-    average="macro",
-    zero_division=0
-)
+        if not torch.isfinite(outputs.logits).all():
+            raise RuntimeError("Invalid test output")
 
-print("\nTest Macro F1:", test_score)
-print(classification_report(test_labels, test_predictions, zero_division=0))
+        prediction = outputs.logits.argmax(dim=1).item()
+
+        test_predictions.append(reverse_label_map[prediction])
+        test_labels.append(row["stereotype"])
+
+    #test evaluation
+    test_score = f1_score(
+        test_labels,
+        test_predictions,
+        labels=["yes", "no"],
+        average="macro",
+        zero_division=0
+    )
+
+    print("\nLanguage:", language)
+    print("Test Macro F1:", test_score)
+    print(classification_report(
+        test_labels,
+        test_predictions,
+        zero_division=0
+    ))
 
 del optimizer
 del model
 
+#joint multilingual training w/o features
+#EN + IT + NL combined
+#training: 6126
+#validation: 731
+#test: 770
+#maximum 8 epochs, early stopping patience = 3
+#learning rate = 2e-5
+#only trained classification layer
 
+#English test Macro F1: 0.6524
+#Italian test Macro F1: 0.4463
+#Dutch test Macro F1: 0.5430
+#Combined test Macro F1: 0.6133
+#Combined accuracy: 0.71
 
+#English and Italian improved compared to separate training
+#model still struggles to predict yes, especially Italian
 
 #results for trained Qwen w/o features
 #1 epoch, learning rate = 2e-5
