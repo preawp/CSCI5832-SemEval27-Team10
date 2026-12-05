@@ -5,84 +5,310 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSequen
 from sklearn.metrics import f1_score, classification_report
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
-from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
-from prepare_data import train_df, val_df
+#choose language for training and validation
 
+#english
+#from prepare_data import train_eng as train_df, val_eng as val_df, test_eng as test_df
+
+#italian
+from prepare_data import train_it as train_df, val_it as val_df, test_it as test_df
+
+#dutch
+#from prepare_data import train_nl as train_df, val_nl as val_df, test_nl as test_df
+
+#sota open source model in 4B league, recent model of qwen
+#decision model -> as percent, sum as 1 , prev model is causal
 model_name = "Qwen/Qwen2.5-0.5B-Instruct"
-analyzer = SentimentIntensityAnalyzer()
+
+# # text + sentiment features
+# def extract_features(comment):
+#     sentiment = analyzer.polarity_scores(comment)
+
+#     return {
+#         "Character count": len(comment),
+#         "Word count": len(comment.split()),
+#         "Uppercase count": sum(c.isupper() for c in comment),
+#         "Lowercase count": sum(c.islower() for c in comment),
+#         "Exclamation marks": comment.count("!"),
+#         "Question marks": comment.count("?"),
+#         "Positive sentiment": sentiment["pos"],
+#         "Negative sentiment": sentiment["neg"],
+#         "Neutral sentiment": sentiment["neu"],
+#         "Compound sentiment": sentiment["compound"]
+#     }
 
 
-# text + sentiment features
+
+# # 2. Qwen zero-shot w/o features
+
+# tokenizer = AutoTokenizer.from_pretrained(model_name)
+# model = AutoModelForCausalLM.from_pretrained(model_name)
+# model.eval()
+
+# predictions = []
+# true_labels = []
+
+# for _, row in val_df.iterrows():
+
+#     messages = [
+#         {
+#             "role": "user",
+#             "content": (
+#                 "Does the following comment contain a stereotype "
+#                 "about LGBTQ+ people? Answer only yes or no.\n"
+#                 f"Comment: {row['yt_comment']}"
+#             )
+#         }
+#     ]
+
+#     text = tokenizer.apply_chat_template(
+#         messages,
+#         tokenize=False,
+#         add_generation_prompt=True
+#     )
+
+#     inputs = tokenizer(text, return_tensors="pt")
+
+#     with torch.no_grad():
+#         outputs = model.generate(
+#             **inputs,
+#             max_new_tokens=10,
+#             do_sample=False,
+#             temperature=1.0,
+#             top_p=1.0,
+#             top_k=50
+#         )
+
+#     prediction = tokenizer.decode(
+#         outputs[0][inputs["input_ids"].shape[1]:],
+#         skip_special_tokens=True
+#     ).strip().lower().rstrip(".")
+
+#     predictions.append(prediction)
+#     true_labels.append(row["stereotype"])
+
+#     print("Actual:", row["stereotype"],
+#           "| Predicted:", prediction)
+
+# score = f1_score(
+#     true_labels,
+#     predictions,
+#     labels=["yes", "no"],
+#     average="macro",
+#     zero_division=0
+# )
+
+# print("\nZero-shot w/o features Macro F1:", score)
+
+# print("Invalid predictions:",
+#       sum(p not in ["yes", "no"] for p in predictions))
+
+# # previous results (EN)
+# # Macro F1: 0.3610
+# # official baseline: 0.4633 (different evaluation setup)
+# # tried lowercase comments too -> F1: 0.3552
+# # predicts mostly no
+
+# del model
+
+# #3. Qwen zero-shot w/ features 
+
+# tokenizer = AutoTokenizer.from_pretrained(model_name)
+# model = AutoModelForCausalLM.from_pretrained(model_name)
+# model.eval()
+
+# predictions = []
+# true_labels = []
+
+# for _, row in val_df.iterrows():
+
+#     comment = row["yt_comment"]
+#     features = extract_features(comment)
+
+#     feature_text = ""
+
+#     for name, value in features.items():
+#         feature_text += f"{name}: {value}\n"
+
+#     # add features to prompt
+#     messages = [
+#         {
+#             "role": "user",
+#             "content": (
+#                 "Does the following comment contain a stereotype "
+#                 "about LGBTQ+ people? Answer only yes or no.\n"
+#                 f"Comment: {comment}\n"
+#                 f"{feature_text.rstrip()}"
+#             )
+#         }
+#     ]
+
+#     text = tokenizer.apply_chat_template(
+#         messages,
+#         tokenize=False,
+#         add_generation_prompt=True
+#     )
+
+#     inputs = tokenizer(text, return_tensors="pt")
+
+#     with torch.no_grad():
+#         outputs = model.generate(
+#             **inputs,
+#             max_new_tokens=10,
+#             do_sample=False,
+#             temperature=1.0,
+#             top_p=1.0,
+#             top_k=50
+#         )
+
+#     prediction = tokenizer.decode(
+#         outputs[0][inputs["input_ids"].shape[1]:],
+#         skip_special_tokens=True
+#     ).strip().lower().rstrip(".")
+
+#     predictions.append(prediction)
+#     true_labels.append(row["stereotype"])
+
+#     print("Actual:", row["stereotype"],
+#           "| Predicted:", prediction)
+
+# score = f1_score(
+#     true_labels,
+#     predictions,
+#     labels=["yes", "no"],
+#     average="macro",
+#     zero_division=0
+# )
+
+# print("\nZero-shot w/ features Macro F1:", score)
+
+# print(classification_report(
+#     true_labels,
+#     predictions,
+#     labels=["no", "yes"],
+#     zero_division=0
+# ))
+
+# print("Invalid predictions:",
+#       sum(p not in ["yes", "no"] for p in predictions))
+
+# # previous results (EN)
+# # Macro F1: 0.4103
+# # better than zero-shot w/o features
+
+# del model
+
 def extract_features(comment):
-    sentiment = analyzer.polarity_scores(comment)
-
     return {
         "Character count": len(comment),
-        "Word count": len(comment.split()),
-        "Uppercase count": sum(c.isupper() for c in comment),
-        "Lowercase count": sum(c.islower() for c in comment),
-        "Exclamation marks": comment.count("!"),
-        "Question marks": comment.count("?"),
-        "Positive sentiment": sentiment["pos"],
-        "Negative sentiment": sentiment["neg"],
-        "Neutral sentiment": sentiment["neu"],
-        "Compound sentiment": sentiment["compound"]
+        "Question marks": comment.count("?")
     }
 
 
-# 1. logistic regression model
 
-X_train = pd.DataFrame(
-    train_df["yt_comment"].apply(extract_features).tolist()
-)
+#4. train Qwen w/o features
 
-X_val = pd.DataFrame(
-    val_df["yt_comment"].apply(extract_features).tolist()
-)
-
-# same features as previous experiment
-X_train = X_train.drop(columns="Lowercase count")
-X_val = X_val.drop(columns="Lowercase count")
-
-X_train["Uppercase count"] = train_df["yt_comment"].str.count(r"[A-Z]").to_numpy()
-X_val["Uppercase count"] = val_df["yt_comment"].str.count(r"[A-Z]").to_numpy()
-
-y_train = train_df["stereotype"]
-y_val = val_df["stereotype"]
-
-# scale features
-scaler = StandardScaler()
-X_train = scaler.fit_transform(X_train)
-X_val = scaler.transform(X_val)
-
-model = LogisticRegression(max_iter=1000, random_state=42)
-model.fit(X_train, y_train)
-
-predictions = model.predict(X_val)
-
-score = f1_score(
-    y_val,
-    predictions,
-    labels=["yes", "no"],
-    average="macro"
-)
-
-print("\nLogistic regression Macro F1:", score)
-print(classification_report(y_val, predictions))
-
-# previous results (EN)
-# Macro F1: 0.5570
-# Accuracy: 0.59
-# recall for yes was still low (0.36)
-# tried class_weight="balanced" too -> F1: 0.5352
-
-del model
-
-
-# 2. Qwen zero-shot w/o features
+torch.manual_seed(42)
 
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = AutoModelForCausalLM.from_pretrained(model_name)
+
+model = AutoModelForSequenceClassification.from_pretrained(
+    model_name,
+    num_labels=2
+)
+
+model.config.pad_token_id = tokenizer.pad_token_id
+model.config.use_cache = False
+
+#use Mac GPU
+device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+model = model.to(device)
+
+print("Device:", device)
+
+#freeze pretrained layers
+for param in model.parameters():
+    param.requires_grad = False
+
+#only train classification layer
+for param in model.score.parameters():
+    param.requires_grad = True
+
+label_map = {"no": 0, "yes": 1}
+reverse_label_map = {0: "no", 1: "yes"}
+
+optimizer = torch.optim.AdamW(
+    model.score.parameters(),
+    lr=2e-5
+)
+
+epochs = 1
+
+#training
+for epoch in range(epochs):
+
+    model.eval()
+    model.score.train()
+    total_loss = 0
+
+    shuffled_train = train_df.sample(
+        frac=1,
+        random_state=42 + epoch
+    )
+
+    for i, (_, row) in enumerate(shuffled_train.iterrows()):
+
+        
+        comment = row["yt_comment"]
+        label = label_map[row["stereotype"]]
+
+        inputs = tokenizer(
+            comment,
+            return_tensors="pt",
+            truncation=True,
+            max_length=256
+        ).to(device)
+
+        #tokenize token and stereotyoes load to tensor 
+        labels = torch.tensor([label]).to(device)
+
+        #pretrain
+        optimizer.zero_grad()
+
+        #pass data
+        outputs = model(**inputs, labels=labels)
+        loss = outputs.loss
+
+        #check for NaN
+        if not torch.isfinite(loss):
+            raise RuntimeError(f"Invalid loss at sample {i + 1}")
+
+        #backpropogation
+        loss.backward()
+
+        #normalize gradient
+        torch.nn.utils.clip_grad_norm_(
+            model.score.parameters(),
+            max_norm=1.0,
+            error_if_nonfinite=True
+        )
+        #update optimizer next epoch will be better
+        optimizer.step()
+
+        #check each 100 about the progress
+        total_loss += loss.item()
+
+        if (i + 1) % 100 == 0:
+            print(
+                "Training:", i + 1, "/", len(train_df),
+                "| Average loss:", round(total_loss / (i + 1), 4)
+            )
+
+    print("Epoch:", epoch + 1)
+    print("Average loss:", total_loss / len(train_df))
+
+
+#validation
 model.eval()
 
 predictions = []
@@ -90,46 +316,26 @@ true_labels = []
 
 for _, row in val_df.iterrows():
 
-    messages = [
-        {
-            "role": "user",
-            "content": (
-                "Does the following comment contain a stereotype "
-                "about LGBTQ+ people? Answer only yes or no.\n"
-                f"Comment: {row['yt_comment']}"
-            )
-        }
-    ]
-
-    text = tokenizer.apply_chat_template(
-        messages,
-        tokenize=False,
-        add_generation_prompt=True
-    )
-
-    inputs = tokenizer(text, return_tensors="pt")
+    inputs = tokenizer(
+        row["yt_comment"],
+        return_tensors="pt",
+        truncation=True,
+        max_length=256
+    ).to(device)
 
     with torch.no_grad():
-        outputs = model.generate(
-            **inputs,
-            max_new_tokens=10,
-            do_sample=False,
-            temperature=1.0,
-            top_p=1.0,
-            top_k=50
-        )
+        outputs = model(**inputs)
 
-    prediction = tokenizer.decode(
-        outputs[0][inputs["input_ids"].shape[1]:],
-        skip_special_tokens=True
-    ).strip().lower().rstrip(".")
+    if not torch.isfinite(outputs.logits).all():
+        raise RuntimeError("Invalid validation output")
 
-    predictions.append(prediction)
+    prediction = outputs.logits.argmax(dim=1).item()
+
+    predictions.append(reverse_label_map[prediction])
     true_labels.append(row["stereotype"])
 
-    print("Actual:", row["stereotype"],
-          "| Predicted:", prediction)
 
+#evaluation
 score = f1_score(
     true_labels,
     predictions,
@@ -138,105 +344,81 @@ score = f1_score(
     zero_division=0
 )
 
-print("\nZero-shot w/o features Macro F1:", score)
+print("\nTrained Qwen w/o features Macro F1:", score)
+print(classification_report(true_labels, predictions, zero_division=0))
 
-print("Invalid predictions:",
-      sum(p not in ["yes", "no"] for p in predictions))
-
-# previous results (EN)
-# Macro F1: 0.3610
-# official baseline: 0.4633 (different evaluation setup)
-# tried lowercase comments too -> F1: 0.3552
-# predicts mostly no
-
-del model
-
-#3. Qwen zero-shot w/ features 
-
-tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = AutoModelForCausalLM.from_pretrained(model_name)
+#test
 model.eval()
 
-predictions = []
-true_labels = []
+test_predictions = []
+test_labels = []
 
-for _, row in val_df.iterrows():
+for _, row in test_df.iterrows():
 
-    comment = row["yt_comment"]
-    features = extract_features(comment)
-
-    feature_text = ""
-
-    for name, value in features.items():
-        feature_text += f"{name}: {value}\n"
-
-    # add features to prompt
-    messages = [
-        {
-            "role": "user",
-            "content": (
-                "Does the following comment contain a stereotype "
-                "about LGBTQ+ people? Answer only yes or no.\n"
-                f"Comment: {comment}\n"
-                f"{feature_text.rstrip()}"
-            )
-        }
-    ]
-
-    text = tokenizer.apply_chat_template(
-        messages,
-        tokenize=False,
-        add_generation_prompt=True
-    )
-
-    inputs = tokenizer(text, return_tensors="pt")
+    inputs = tokenizer(
+        row["yt_comment"],
+        return_tensors="pt",
+        truncation=True,
+        max_length=256
+    ).to(device)
 
     with torch.no_grad():
-        outputs = model.generate(
-            **inputs,
-            max_new_tokens=10,
-            do_sample=False,
-            temperature=1.0,
-            top_p=1.0,
-            top_k=50
-        )
+        outputs = model(**inputs)
 
-    prediction = tokenizer.decode(
-        outputs[0][inputs["input_ids"].shape[1]:],
-        skip_special_tokens=True
-    ).strip().lower().rstrip(".")
+    prediction = outputs.logits.argmax(dim=1).item()
 
-    predictions.append(prediction)
-    true_labels.append(row["stereotype"])
+    test_predictions.append(reverse_label_map[prediction])
+    test_labels.append(row["stereotype"])
 
-    print("Actual:", row["stereotype"],
-          "| Predicted:", prediction)
-
-score = f1_score(
-    true_labels,
-    predictions,
+#test evaluation
+test_score = f1_score(
+    test_labels,
+    test_predictions,
     labels=["yes", "no"],
     average="macro",
     zero_division=0
 )
 
-print("\nZero-shot w/ features Macro F1:", score)
+print("\nTest Macro F1:", test_score)
+print(classification_report(test_labels, test_predictions, zero_division=0))
 
-print(classification_report(
-    true_labels,
-    predictions,
-    labels=["no", "yes"],
-    zero_division=0
-))
-
-print("Invalid predictions:",
-      sum(p not in ["yes", "no"] for p in predictions))
-
-# previous results (EN)
-# Macro F1: 0.4103
-# better than zero-shot w/o features
-
+del optimizer
 del model
+
+
+
+
+#results for trained Qwen w/o features
+#1 epoch, learning rate = 2e-5
+#only trained classification layer
+#80/10/10 split by video groups
+
+#English
+#training: 2367
+#validation: 281
+#test: 341
+#validation Macro F1: 0.5286
+#test Macro F1: 0.5837
+#test accuracy: 0.62
+#test recall for yes: 0.41
+#model still better at predicting no than yes
+
+#Italian
+#training: 1859
+#validation: 246
+#test: 295
+#average training loss: 2.1555
+#validation Macro F1: 0.4396
+#test Macro F1: 0.4294
+#test accuracy: 0.75
+#recall for yes: 0.00
+#model predicts almost everything as no
+#class imbalance might be the problem
+
+#Dutch
+#TODO: add results
+
+
 
 
 # # train Qwen w/o features
