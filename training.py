@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 import torch
 from split_data import load_splits
+from task_a_evaluation import evaluate_task_a_macro_f1
 from datasets import Dataset
 from sklearn.metrics import f1_score
 from sklearn.model_selection import GroupShuffleSplit
@@ -14,11 +15,15 @@ model = "xlm-roberta-base"
 
 tok = AutoTokenizer.from_pretrained(model)
 SEED = 42
-#roberta has a limit of 512 token, using 256 for now for faster training.
+#roberta has a limit of 512 token, using 256 for now for faster training
 max_length = 256
 
 train, val, fa_dev = load_splits()
 
+def to_words(numbers):
+    return ["yes" if int(n) == 1 else "no" for n in numbers]
+
+#checking how many comments are longer than max_length
 lengths = [len(tok(c)["input_ids"]) for c in train["yt_comment"]]
 print("Comments longer than", max_length, "tokens:", sum(l > max_length for l in lengths))
 
@@ -37,7 +42,7 @@ train_ds, val_ds, fa_ds = to_ds(train), to_ds(val), to_ds(fa_dev)
 
 def metrics(p):
     preds = np.argmax(p.predictions, axis=1)
-    return {"f1": f1_score(p.label_ids, preds, average="macro")}
+    return {"f1": evaluate_task_a_macro_f1(to_words(p.label_ids), to_words(preds))}
 
 
 model = AutoModelForSequenceClassification.from_pretrained(model, num_labels=2)
@@ -45,9 +50,18 @@ model = AutoModelForSequenceClassification.from_pretrained(model, num_labels=2)
 args = TrainingArguments(
     output_dir="out",
     learning_rate=2e-5,
-    num_train_epochs=3,
-    per_device_train_batch_size=4,
+    num_train_epochs=8,
+    per_device_train_batch_size=8,
+    gradient_accumulation_steps=2,
+    per_device_eval_batch_size=32,
+    warmup_steps=0.1,
+    weight_decay=0.01,
+    fp16=True,
     eval_strategy="epoch",
+    save_strategy="epoch",
+    save_total_limit=1,
+    load_best_model_at_end=True,
+    metric_for_best_model="f1",
     report_to="none",
 )
 
@@ -57,6 +71,7 @@ trainer = Trainer(
     train_dataset=train_ds,
     eval_dataset=val_ds,
     processing_class=tok,
+    compute_metrics=metrics,
 )
 
 print("GPU:", torch.cuda.is_available() and torch.cuda.get_device_name(0))
@@ -66,7 +81,7 @@ trainer.train()
 def macro_f1(ds):
     out = trainer.predict(ds)
     preds = np.argmax(out.predictions, axis=1)
-    return f1_score(out.label_ids, preds, average="macro"), preds
+    return evaluate_task_a_macro_f1(to_words(out.label_ids), to_words(preds)), preds
 
 
 print("\n===== RESULTS (macro-F1) =====")

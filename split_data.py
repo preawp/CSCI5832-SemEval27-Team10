@@ -10,9 +10,8 @@ files = {
 }
 fa_file = "StereoQueerEval_FA_development.tsv"
 
-
 def read_file(path, lang):
-    df = pd.read_csv(path, sep="\t").fillna("")      
+    df = pd.read_csv(path, sep="\t").fillna("")     
     df["lang"] = lang                                
     df["label"] = (df["stereotype"] == "yes").astype(int)
     return df
