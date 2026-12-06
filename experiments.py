@@ -430,7 +430,7 @@ optimizer = torch.optim.AdamW(
     lr=2e-5
 )
 
-epochs = 3
+epochs = 8
 
 #early stopping
 best_score = -1
@@ -553,7 +553,7 @@ for epoch in range(epochs):
                 "layers": model.model.layers[-2:].state_dict(),
                 "head": model.score.state_dict()
             },
-            "best_multilingual_2layers_3epochs_head.pt"
+            "best_multilingual_2layers_8epochs_head.pt"
         )
 
         print("Best model saved")
@@ -569,8 +569,9 @@ for epoch in range(epochs):
 
 
 #load the best transformer layers and classification layer
+
 checkpoint = torch.load(
-    "best_multilingual_2layers_3epochs_head.pt",
+    "best_multilingual_2layers_8epochs_head.pt",
     map_location=device
 )
 
@@ -638,6 +639,43 @@ del optimizer
 del trainable_params
 del model
 
+
+#most recent 
+#7. partial fine-tuning Qwen w/ linguistic features
+
+#EN + IT + NL combined
+#train last 2 transformer layers and classification layer
+#remaining 22 transformer layers frozen
+#class weights enabled
+#learning rate = 2e-5
+#random seed = 42
+#1 epoch
+
+#selected features
+#character count
+#question mark count
+
+#reason for selecting these features
+#stereotype comments tend to be longer across all 3 languages
+#stereotype comments also contain more question marks on average
+#word count might be redundant with character count
+#VADER sentiment not used due to multilingual limitations
+
+#reason for using only 2 layers
+#training 2 layers improved performance compared to head-only training for 1 epoch
+#training 6 layers resulted in predicting everything as no
+#decided not to increase the number of trainable layers for now
+
+#keep other training settings the same
+#compare with previous 2-layer experiment without features
+#check if adding linguistic features improves Macro F1
+#check if features help detect more stereotype comments
+#especially for Italian
+
+
+
+
+######
 #results for partial fine-tuning with 2 layers and 3 epochs
 #multilingual training with class weights and no additional features
 #train last two transformer layers and classification head
@@ -677,7 +715,6 @@ del model
 #validation f1 slightly decreased after epoch 2
 #possible beginning of overfitting
 #best performing Qwen experiment so far
-
 ################
 
 
