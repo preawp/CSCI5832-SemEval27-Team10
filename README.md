@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project focuses on Subtask A (Stereotype Detection), a binary classification task that identifies whether a YouTube comment contains a stereotype about the LGBTQIA+ community.
+This project focuses on SemEval-2027 Task 8: StereoQueerEval, specifically Subtask A (Stereotype Detection), a binary classification task that identifies whether a YouTube comment contains a stereotype about the LGBTQIA+ community.
 
 We compare two pretrained language models with different architectures:
 
@@ -20,6 +20,18 @@ We train our models using English, Italian, and Dutch data and evaluate their cr
 
 The dataset is provided by the StereoQueerEval task organizers.
 
+Official task website:
+https://stereoqueereval.github.io
+
+Official repository:
+https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027
+
+The datasets are not included in this repository, must be obtained from the task organizers.
+
+## Dataset
+
+The dataset is provided by the StereoQueerEval task organizers.
+
 Official repository:
 https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027
 
@@ -29,7 +41,7 @@ The datasets must be obtained from the task organizers.
 
 - `qwen_model/`: Qwen training code, evaluation scripts, and experiment results.
 - `roberta_model/`: XLM-RoBERTa training code, evaluation scripts, and experiment results.
-- 
+
 ## Qwen2.5 Model
 
 Our selected Qwen model uses multilingual training, class weighting and partial fine-tuning of the last two transformer layers and the classification head.
