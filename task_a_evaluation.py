@@ -1,3 +1,4 @@
+"""This code is directly from the semeval task 8 githib: https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027 """
 
 from sklearn.metrics import f1_score
 

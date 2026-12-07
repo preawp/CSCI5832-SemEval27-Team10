@@ -11,12 +11,12 @@ from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
                           DataCollatorWithPadding, Trainer, TrainingArguments,
                           set_seed)
 
-model = "xlm-roberta-base"
+model_name = "xlm-roberta-base"
 
-tok = AutoTokenizer.from_pretrained(model)
+tok = AutoTokenizer.from_pretrained(model_name)
 SEED = 42
 #roberta has a limit of 512 token, using 256 for now for faster training
-max_length = 256
+max_length = 512
 
 train, val, fa_dev = load_splits()
 
@@ -45,17 +45,17 @@ def metrics(p):
     return {"f1": evaluate_task_a_macro_f1(to_words(p.label_ids), to_words(preds))}
 
 
-model = AutoModelForSequenceClassification.from_pretrained(model, num_labels=2)
+model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
 
 args = TrainingArguments(
     output_dir="out",
-    learning_rate=2e-5,
+    learning_rate=2e-05,
     num_train_epochs=8,
     per_device_train_batch_size=8,
     gradient_accumulation_steps=2,
     per_device_eval_batch_size=32,
     warmup_steps=0.1,
-    weight_decay=0.01,
+    weight_decay=0,
     fp16=True,
     eval_strategy="epoch",
     save_strategy="epoch",
@@ -98,3 +98,15 @@ print(f"Overall (EN+IT+NL): {overall:.4f}")
 
 trainer.save_model("my-xlmr-stereotype")
 tok.save_pretrained("my-xlmr-stereotype")
+
+idx = val.index[val["lang"] == "EN"].tolist()
+en, _ = macro_f1(val_ds.select(idx))
+idx = val.index[val["lang"] == "IT"].tolist()
+it, _ = macro_f1(val_ds.select(idx))
+idx = val.index[val["lang"] == "NL"].tolist()
+nl, _ = macro_f1(val_ds.select(idx))
+fa, _ = macro_f1(fa_ds)
+
+with open("results.txt", "a") as f:
+    f.write(f"model={model_name}, lr={args.learning_rate}, epochs={args.num_train_epochs}, warmup={args.warmup_steps}, batch={args.per_device_train_batch_size}, max_length={max_length}, seed={SEED}, "
+            f"EN={en:.4f}, IT={it:.4f}, NL={nl:.4f}, FA={fa:.4f}, overall={overall:.4f}\n")
