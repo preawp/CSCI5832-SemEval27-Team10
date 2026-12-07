@@ -1,0 +1,16 @@
+model=xlm-roberta-base, lr=2e-05, epochs=8, warmup=0, batch=8, max_length=256, seed=42, EN=0.7218, IT=0.6839, NL=0.7106, FA=0.6094, overall=0.7220
+model=xlm-roberta-base, lr=2e-05, epochs=8, warmup=0.1, batch=8, max_length=256, seed=42, EN=0.7336, IT=0.6622, NL=0.6948, FA=0.5687
+model=xlm-roberta-base, lr=3e-05, epochs=8, warmup=0.1, batch=8, max_length=256, seed=42, EN=0.7350, IT=0.6845, NL=0.7366, FA=0.6429
+model=xlm-roberta-base, lr=5e-05, epochs=8, warmup=0.1, batch=8, max_length=256, seed=42, EN=0.6157, IT=0.5616, NL=0.6422, FA=0.6337, overall=0.6532
+model=xlm-roberta-base, lr=3e-05, epochs=8, warmup=0.1, batch=8, max_length=512, seed=42, EN=0.7293, IT=0.6407, NL=0.7087, FA=0.6001, overall=0.7122
+model=xlm-roberta-base, lr=2e-05, epochs=8, warmup=0.1, batch=8, max_length=512, seed=42, EN=0.7345, IT=0.6683, NL=0.7336, FA=0.6667, overall=0.7339
+model=xlm-roberta-base, lr=2e-05, epochs=4, warmup=0.1, batch=8, max_length=512, seed=42, EN=0.7477, IT=0.6791, NL=0.7046, FA=0.6667, overall=0.7309
+model=xlm-roberta-base, lr=2e-05, epochs=6, warmup=0.1, batch=8, max_length=512, seed=42, EN=0.7247, IT=0.6606, NL=0.6662, FA=0.5951, overall=0.7075
+model=xlm-roberta-base, lr=2e-05, epochs=10, warmup=0.1, batch=8, max_length=512, seed=42, EN=0.7362, IT=0.6463, NL=0.7055, FA=0.7162, overall=0.7190
+
+
+model=xlm-roberta-base, lr=2e-05, epochs=8, warmup=0, batch=8, max_length=512, seed=42, EN=0.7186, IT=0.6470, NL=0.7059, FA=0.5764, overall=0.7121
+model=xlm-roberta-base, lr=2e-05, epochs=8, warmup=0.2, batch=8, max_length=512, seed=42, EN=0.7326, IT=0.6895, NL=0.6916, FA=0.6197, overall=0.7203
+model=xlm-roberta-base, lr=2e-05, epochs=8, warmup=0.2, batch=8, max_length=512, seed=42, EN=0.7494, IT=0.6627, NL=0.7127, FA=0.6615, overall=0.7281
+model=xlm-roberta-base, lr=2e-05, epochs=8, warmup=0.1, batch=8, max_length=512, seed=42, EN=0.7284, IT=0.6615, NL=0.6656, FA=0.6580, overall=0.7082
+model=xlm-roberta-base, lr=2e-05, epochs=8, warmup=0.1, batch=8, max_length=512, seed=42, EN=0.7373, IT=0.6929, NL=0.6852, FA=0.6702, overall=0.7220

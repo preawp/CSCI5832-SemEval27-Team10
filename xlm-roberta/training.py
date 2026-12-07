@@ -4,6 +4,7 @@ import pandas as pd
 import torch
 from split_data import load_splits
 from task_a_evaluation import evaluate_task_a_macro_f1
+from sklearn.metrics import classification_report, confusion_matrix
 from datasets import Dataset
 from sklearn.metrics import f1_score
 from sklearn.model_selection import GroupShuffleSplit
@@ -20,16 +21,18 @@ max_length = 512
 
 train, val, fa_dev = load_splits()
 
+#the competition F1 function expects yes/no words instead of 1/0
 def to_words(numbers):
     return ["yes" if int(n) == 1 else "no" for n in numbers]
 
-#checking how many comments are longer than max_length
+#checking how many comments are longer than max_length to see how many will be truncated
 lengths = [len(tok(c)["input_ids"]) for c in train["yt_comment"]]
 print("Comments longer than", max_length, "tokens:", sum(l > max_length for l in lengths))
 
 def to_ds(df):
     ds = Dataset.from_pandas(df[["yt_comment", "yt_title", "label"]], preserve_index=False)
     def prep(b):
+        #comment and video title are fed in together
         enc = tok(b["yt_comment"], b["yt_title"], truncation=True, max_length=max_length)
         enc["labels"] = b["label"]
         return enc
@@ -39,7 +42,7 @@ def to_ds(df):
 
 train_ds, val_ds, fa_ds = to_ds(train), to_ds(val), to_ds(fa_dev)
 
-
+# computes macro-F1 on the validation set after each epoch
 def metrics(p):
     preds = np.argmax(p.predictions, axis=1)
     return {"f1": evaluate_task_a_macro_f1(to_words(p.label_ids), to_words(preds))}
@@ -55,7 +58,7 @@ args = TrainingArguments(
     gradient_accumulation_steps=2,
     per_device_eval_batch_size=32,
     warmup_steps=0.1,
-    weight_decay=0,
+    weight_decay=0.01,
     fp16=True,
     eval_strategy="epoch",
     save_strategy="epoch",
@@ -107,6 +110,16 @@ idx = val.index[val["lang"] == "NL"].tolist()
 nl, _ = macro_f1(val_ds.select(idx))
 fa, _ = macro_f1(fa_ds)
 
+#append all the run results to results file 
 with open("results.txt", "a") as f:
     f.write(f"model={model_name}, lr={args.learning_rate}, epochs={args.num_train_epochs}, warmup={args.warmup_steps}, batch={args.per_device_train_batch_size}, max_length={max_length}, seed={SEED}, "
             f"EN={en:.4f}, IT={it:.4f}, NL={nl:.4f}, FA={fa:.4f}, overall={overall:.4f}\n")
+
+#saving wrong predictions for error analysis
+out = trainer.predict(val_ds)
+preds = out.predictions.argmax(axis=1)
+
+wrong = val.copy()
+wrong["pred"] = preds
+wrong = wrong[wrong["label"] != wrong["pred"]]
+wrong[["lang", "yt_title", "yt_comment", "label", "pred"]].to_csv("errors.csv", index=False)
