@@ -1,0 +1,672 @@
+EN training: 2367
+EN validation: 281
+EN test: 341
+IT training: 1859
+IT validation: 246
+IT test: 295
+NL training: 1900
+NL validation: 204
+NL test: 134
+Some weights of Qwen2ForSequenceClassification were not initialized from the model checkpoint at Qwen/Qwen2.5-0.5B-Instruct and are newly initialized: ['score.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Device: mps
+Class weights: tensor([0.7985, 1.3376], device='mps:0')
+Epoch: 1 | Training: 100 / 6126 | Average loss: 2.4368
+Epoch: 1 | Training: 200 / 6126 | Average loss: 2.3789
+Epoch: 1 | Training: 300 / 6126 | Average loss: 2.5511
+Epoch: 1 | Training: 400 / 6126 | Average loss: 2.7231
+Epoch: 1 | Training: 500 / 6126 | Average loss: 2.7796
+Epoch: 1 | Training: 600 / 6126 | Average loss: 2.7842
+Epoch: 1 | Training: 700 / 6126 | Average loss: 2.8149
+Epoch: 1 | Training: 800 / 6126 | Average loss: 2.8472
+Epoch: 1 | Training: 900 / 6126 | Average loss: 2.8089
+Epoch: 1 | Training: 1000 / 6126 | Average loss: 2.7336
+Epoch: 1 | Training: 1100 / 6126 | Average loss: 2.6939
+Epoch: 1 | Training: 1200 / 6126 | Average loss: 2.6539
+Epoch: 1 | Training: 1300 / 6126 | Average loss: 2.6202
+Epoch: 1 | Training: 1400 / 6126 | Average loss: 2.6436
+Epoch: 1 | Training: 1500 / 6126 | Average loss: 2.6073
+Epoch: 1 | Training: 1600 / 6126 | Average loss: 2.5829
+Epoch: 1 | Training: 1700 / 6126 | Average loss: 2.6167
+Epoch: 1 | Training: 1800 / 6126 | Average loss: 2.6206
+Epoch: 1 | Training: 1900 / 6126 | Average loss: 2.6
+Epoch: 1 | Training: 2000 / 6126 | Average loss: 2.5781
+Epoch: 1 | Training: 2100 / 6126 | Average loss: 2.5748
+Epoch: 1 | Training: 2200 / 6126 | Average loss: 2.5397
+Epoch: 1 | Training: 2300 / 6126 | Average loss: 2.531
+Epoch: 1 | Training: 2400 / 6126 | Average loss: 2.5211
+Epoch: 1 | Training: 2500 / 6126 | Average loss: 2.5187
+Epoch: 1 | Training: 2600 / 6126 | Average loss: 2.5259
+Epoch: 1 | Training: 2700 / 6126 | Average loss: 2.5319
+Epoch: 1 | Training: 2800 / 6126 | Average loss: 2.534
+Epoch: 1 | Training: 2900 / 6126 | Average loss: 2.5266
+Epoch: 1 | Training: 3000 / 6126 | Average loss: 2.5319
+Epoch: 1 | Training: 3100 / 6126 | Average loss: 2.5405
+Epoch: 1 | Training: 3200 / 6126 | Average loss: 2.5236
+Epoch: 1 | Training: 3300 / 6126 | Average loss: 2.5139
+Epoch: 1 | Training: 3400 / 6126 | Average loss: 2.4929
+Epoch: 1 | Training: 3500 / 6126 | Average loss: 2.5107
+Epoch: 1 | Training: 3600 / 6126 | Average loss: 2.5267
+Epoch: 1 | Training: 3700 / 6126 | Average loss: 2.5102
+Epoch: 1 | Training: 3800 / 6126 | Average loss: 2.4988
+Epoch: 1 | Training: 3900 / 6126 | Average loss: 2.502
+Epoch: 1 | Training: 4000 / 6126 | Average loss: 2.4977
+Epoch: 1 | Training: 4100 / 6126 | Average loss: 2.4882
+Epoch: 1 | Training: 4200 / 6126 | Average loss: 2.4892
+Epoch: 1 | Training: 4300 / 6126 | Average loss: 2.4822
+Epoch: 1 | Training: 4400 / 6126 | Average loss: 2.4891
+Epoch: 1 | Training: 4500 / 6126 | Average loss: 2.4773
+Epoch: 1 | Training: 4600 / 6126 | Average loss: 2.4638
+Epoch: 1 | Training: 4700 / 6126 | Average loss: 2.4637
+Epoch: 1 | Training: 4800 / 6126 | Average loss: 2.4467
+Epoch: 1 | Training: 4900 / 6126 | Average loss: 2.4364
+Epoch: 1 | Training: 5000 / 6126 | Average loss: 2.4302
+Epoch: 1 | Training: 5100 / 6126 | Average loss: 2.4391
+Epoch: 1 | Training: 5200 / 6126 | Average loss: 2.4369
+Epoch: 1 | Training: 5300 / 6126 | Average loss: 2.4443
+Epoch: 1 | Training: 5400 / 6126 | Average loss: 2.4483
+Epoch: 1 | Training: 5500 / 6126 | Average loss: 2.4414
+Epoch: 1 | Training: 5600 / 6126 | Average loss: 2.4366
+Epoch: 1 | Training: 5700 / 6126 | Average loss: 2.4214
+Epoch: 1 | Training: 5800 / 6126 | Average loss: 2.4214
+Epoch: 1 | Training: 5900 / 6126 | Average loss: 2.4282
+Epoch: 1 | Training: 6000 / 6126 | Average loss: 2.4323
+Epoch: 1 | Training: 6100 / 6126 | Average loss: 2.4217
+Epoch: 1
+Average loss: 2.4242562233693823
+
+Epoch: 1
+Validation Macro F1: 0.5120160213618157
+              precision    recall  f1-score   support
+
+          no       0.62      0.91      0.74       436
+         yes       0.58      0.19      0.29       295
+
+    accuracy                           0.62       731
+   macro avg       0.60      0.55      0.51       731
+weighted avg       0.60      0.62      0.56       731
+
+Best model saved
+Epoch: 2 | Training: 100 / 6126 | Average loss: 1.8986
+Epoch: 2 | Training: 200 / 6126 | Average loss: 2.138
+Epoch: 2 | Training: 300 / 6126 | Average loss: 2.0086
+Epoch: 2 | Training: 400 / 6126 | Average loss: 2.0687
+Epoch: 2 | Training: 500 / 6126 | Average loss: 1.9777
+Epoch: 2 | Training: 600 / 6126 | Average loss: 2.063
+Epoch: 2 | Training: 700 / 6126 | Average loss: 2.1462
+Epoch: 2 | Training: 800 / 6126 | Average loss: 2.1251
+Epoch: 2 | Training: 900 / 6126 | Average loss: 2.1019
+Epoch: 2 | Training: 1000 / 6126 | Average loss: 2.147
+Epoch: 2 | Training: 1100 / 6126 | Average loss: 2.2283
+Epoch: 2 | Training: 1200 / 6126 | Average loss: 2.1885
+Epoch: 2 | Training: 1300 / 6126 | Average loss: 2.1914
+Epoch: 2 | Training: 1400 / 6126 | Average loss: 2.1764
+Epoch: 2 | Training: 1500 / 6126 | Average loss: 2.1597
+Epoch: 2 | Training: 1600 / 6126 | Average loss: 2.1652
+Epoch: 2 | Training: 1700 / 6126 | Average loss: 2.1626
+Epoch: 2 | Training: 1800 / 6126 | Average loss: 2.1547
+Epoch: 2 | Training: 1900 / 6126 | Average loss: 2.164
+Epoch: 2 | Training: 2000 / 6126 | Average loss: 2.1255
+Epoch: 2 | Training: 2100 / 6126 | Average loss: 2.1142
+Epoch: 2 | Training: 2200 / 6126 | Average loss: 2.1193
+Epoch: 2 | Training: 2300 / 6126 | Average loss: 2.1113
+Epoch: 2 | Training: 2400 / 6126 | Average loss: 2.126
+Epoch: 2 | Training: 2500 / 6126 | Average loss: 2.136
+Epoch: 2 | Training: 2600 / 6126 | Average loss: 2.1297
+Epoch: 2 | Training: 2700 / 6126 | Average loss: 2.1132
+Epoch: 2 | Training: 2800 / 6126 | Average loss: 2.1205
+Epoch: 2 | Training: 2900 / 6126 | Average loss: 2.1343
+Epoch: 2 | Training: 3000 / 6126 | Average loss: 2.1488
+Epoch: 2 | Training: 3100 / 6126 | Average loss: 2.1222
+Epoch: 2 | Training: 3200 / 6126 | Average loss: 2.1239
+Epoch: 2 | Training: 3300 / 6126 | Average loss: 2.1235
+Epoch: 2 | Training: 3400 / 6126 | Average loss: 2.1135
+Epoch: 2 | Training: 3500 / 6126 | Average loss: 2.1027
+Epoch: 2 | Training: 3600 / 6126 | Average loss: 2.1214
+Epoch: 2 | Training: 3700 / 6126 | Average loss: 2.1064
+Epoch: 2 | Training: 3800 / 6126 | Average loss: 2.1138
+Epoch: 2 | Training: 3900 / 6126 | Average loss: 2.1001
+Epoch: 2 | Training: 4000 / 6126 | Average loss: 2.0858
+Epoch: 2 | Training: 4100 / 6126 | Average loss: 2.0749
+Epoch: 2 | Training: 4200 / 6126 | Average loss: 2.0696
+Epoch: 2 | Training: 4300 / 6126 | Average loss: 2.0792
+Epoch: 2 | Training: 4400 / 6126 | Average loss: 2.0793
+Epoch: 2 | Training: 4500 / 6126 | Average loss: 2.0748
+Epoch: 2 | Training: 4600 / 6126 | Average loss: 2.0731
+Epoch: 2 | Training: 4700 / 6126 | Average loss: 2.0704
+Epoch: 2 | Training: 4800 / 6126 | Average loss: 2.0665
+Epoch: 2 | Training: 4900 / 6126 | Average loss: 2.0738
+Epoch: 2 | Training: 5000 / 6126 | Average loss: 2.0633
+Epoch: 2 | Training: 5100 / 6126 | Average loss: 2.0703
+Epoch: 2 | Training: 5200 / 6126 | Average loss: 2.0732
+Epoch: 2 | Training: 5300 / 6126 | Average loss: 2.0791
+Epoch: 2 | Training: 5400 / 6126 | Average loss: 2.0825
+Epoch: 2 | Training: 5500 / 6126 | Average loss: 2.0871
+Epoch: 2 | Training: 5600 / 6126 | Average loss: 2.0933
+Epoch: 2 | Training: 5700 / 6126 | Average loss: 2.0879
+Epoch: 2 | Training: 5800 / 6126 | Average loss: 2.0937
+Epoch: 2 | Training: 5900 / 6126 | Average loss: 2.0896
+Epoch: 2 | Training: 6000 / 6126 | Average loss: 2.0904
+Epoch: 2 | Training: 6100 / 6126 | Average loss: 2.0887
+Epoch: 2
+Average loss: 2.091695812296684
+
+Epoch: 2
+Validation Macro F1: 0.550165881849315
+              precision    recall  f1-score   support
+
+          no       0.64      0.86      0.73       436
+         yes       0.57      0.27      0.37       295
+
+    accuracy                           0.62       731
+   macro avg       0.60      0.57      0.55       731
+weighted avg       0.61      0.62      0.58       731
+
+Best model saved
+Epoch: 3 | Training: 100 / 6126 | Average loss: 1.889
+Epoch: 3 | Training: 200 / 6126 | Average loss: 1.9017
+Epoch: 3 | Training: 300 / 6126 | Average loss: 1.9745
+Epoch: 3 | Training: 400 / 6126 | Average loss: 1.9421
+Epoch: 3 | Training: 500 / 6126 | Average loss: 2.0719
+Epoch: 3 | Training: 600 / 6126 | Average loss: 2.0179
+Epoch: 3 | Training: 700 / 6126 | Average loss: 2.0021
+Epoch: 3 | Training: 800 / 6126 | Average loss: 2.002
+Epoch: 3 | Training: 900 / 6126 | Average loss: 1.9799
+Epoch: 3 | Training: 1000 / 6126 | Average loss: 1.9893
+Epoch: 3 | Training: 1100 / 6126 | Average loss: 1.9762
+Epoch: 3 | Training: 1200 / 6126 | Average loss: 1.972
+Epoch: 3 | Training: 1300 / 6126 | Average loss: 1.9555
+Epoch: 3 | Training: 1400 / 6126 | Average loss: 1.945
+Epoch: 3 | Training: 1500 / 6126 | Average loss: 1.9678
+Epoch: 3 | Training: 1600 / 6126 | Average loss: 1.9289
+Epoch: 3 | Training: 1700 / 6126 | Average loss: 1.9167
+Epoch: 3 | Training: 1800 / 6126 | Average loss: 1.9245
+Epoch: 3 | Training: 1900 / 6126 | Average loss: 1.9251
+Epoch: 3 | Training: 2000 / 6126 | Average loss: 1.9197
+Epoch: 3 | Training: 2100 / 6126 | Average loss: 1.9313
+Epoch: 3 | Training: 2200 / 6126 | Average loss: 1.9836
+Epoch: 3 | Training: 2300 / 6126 | Average loss: 1.9844
+Epoch: 3 | Training: 2400 / 6126 | Average loss: 1.9759
+Epoch: 3 | Training: 2500 / 6126 | Average loss: 1.9567
+Epoch: 3 | Training: 2600 / 6126 | Average loss: 1.9332
+Epoch: 3 | Training: 2700 / 6126 | Average loss: 1.9462
+Epoch: 3 | Training: 2800 / 6126 | Average loss: 1.9513
+Epoch: 3 | Training: 2900 / 6126 | Average loss: 1.9392
+Epoch: 3 | Training: 3000 / 6126 | Average loss: 1.9444
+Epoch: 3 | Training: 3100 / 6126 | Average loss: 1.9342
+Epoch: 3 | Training: 3200 / 6126 | Average loss: 1.9319
+Epoch: 3 | Training: 3300 / 6126 | Average loss: 1.936
+Epoch: 3 | Training: 3400 / 6126 | Average loss: 1.9276
+Epoch: 3 | Training: 3500 / 6126 | Average loss: 1.9332
+Epoch: 3 | Training: 3600 / 6126 | Average loss: 1.9211
+Epoch: 3 | Training: 3700 / 6126 | Average loss: 1.9054
+Epoch: 3 | Training: 3800 / 6126 | Average loss: 1.9304
+Epoch: 3 | Training: 3900 / 6126 | Average loss: 1.9314
+Epoch: 3 | Training: 4000 / 6126 | Average loss: 1.9441
+Epoch: 3 | Training: 4100 / 6126 | Average loss: 1.9467
+Epoch: 3 | Training: 4200 / 6126 | Average loss: 1.9684
+Epoch: 3 | Training: 4300 / 6126 | Average loss: 1.9681
+Epoch: 3 | Training: 4400 / 6126 | Average loss: 1.9614
+Epoch: 3 | Training: 4500 / 6126 | Average loss: 1.9685
+Epoch: 3 | Training: 4600 / 6126 | Average loss: 1.9688
+Epoch: 3 | Training: 4700 / 6126 | Average loss: 1.9716
+Epoch: 3 | Training: 4800 / 6126 | Average loss: 1.9689
+Epoch: 3 | Training: 4900 / 6126 | Average loss: 1.9678
+Epoch: 3 | Training: 5000 / 6126 | Average loss: 1.9696
+Epoch: 3 | Training: 5100 / 6126 | Average loss: 1.9653
+Epoch: 3 | Training: 5200 / 6126 | Average loss: 1.9735
+Epoch: 3 | Training: 5300 / 6126 | Average loss: 1.9749
+Epoch: 3 | Training: 5400 / 6126 | Average loss: 1.9712
+Epoch: 3 | Training: 5500 / 6126 | Average loss: 1.9832
+Epoch: 3 | Training: 5600 / 6126 | Average loss: 1.9728
+Epoch: 3 | Training: 5700 / 6126 | Average loss: 1.9807
+Epoch: 3 | Training: 5800 / 6126 | Average loss: 1.976
+Epoch: 3 | Training: 5900 / 6126 | Average loss: 1.9839
+Epoch: 3 | Training: 6000 / 6126 | Average loss: 1.9922
+Epoch: 3 | Training: 6100 / 6126 | Average loss: 1.9843
+Epoch: 3
+Average loss: 1.9854862480362359
+
+Epoch: 3
+Validation Macro F1: 0.5324492580590141
+              precision    recall  f1-score   support
+
+          no       0.63      0.91      0.75       436
+         yes       0.62      0.21      0.32       295
+
+    accuracy                           0.63       731
+   macro avg       0.63      0.56      0.53       731
+weighted avg       0.63      0.63      0.57       731
+
+No improvement: 1
+Epoch: 4 | Training: 100 / 6126 | Average loss: 2.0542
+Epoch: 4 | Training: 200 / 6126 | Average loss: 1.8674
+Epoch: 4 | Training: 300 / 6126 | Average loss: 2.0008
+Epoch: 4 | Training: 400 / 6126 | Average loss: 2.0061
+Epoch: 4 | Training: 500 / 6126 | Average loss: 1.9238
+Epoch: 4 | Training: 600 / 6126 | Average loss: 1.9526
+Epoch: 4 | Training: 700 / 6126 | Average loss: 1.8961
+Epoch: 4 | Training: 800 / 6126 | Average loss: 1.9394
+Epoch: 4 | Training: 900 / 6126 | Average loss: 1.968
+Epoch: 4 | Training: 1000 / 6126 | Average loss: 1.9435
+Epoch: 4 | Training: 1100 / 6126 | Average loss: 1.9323
+Epoch: 4 | Training: 1200 / 6126 | Average loss: 1.947
+Epoch: 4 | Training: 1300 / 6126 | Average loss: 1.929
+Epoch: 4 | Training: 1400 / 6126 | Average loss: 1.9246
+Epoch: 4 | Training: 1500 / 6126 | Average loss: 1.9107
+Epoch: 4 | Training: 1600 / 6126 | Average loss: 1.9349
+Epoch: 4 | Training: 1700 / 6126 | Average loss: 1.9352
+Epoch: 4 | Training: 1800 / 6126 | Average loss: 1.9604
+Epoch: 4 | Training: 1900 / 6126 | Average loss: 1.9417
+Epoch: 4 | Training: 2000 / 6126 | Average loss: 1.9194
+Epoch: 4 | Training: 2100 / 6126 | Average loss: 1.9179
+Epoch: 4 | Training: 2200 / 6126 | Average loss: 1.9138
+Epoch: 4 | Training: 2300 / 6126 | Average loss: 1.91
+Epoch: 4 | Training: 2400 / 6126 | Average loss: 1.911
+Epoch: 4 | Training: 2500 / 6126 | Average loss: 1.9132
+Epoch: 4 | Training: 2600 / 6126 | Average loss: 1.9294
+Epoch: 4 | Training: 2700 / 6126 | Average loss: 1.9307
+Epoch: 4 | Training: 2800 / 6126 | Average loss: 1.9458
+Epoch: 4 | Training: 2900 / 6126 | Average loss: 1.949
+Epoch: 4 | Training: 3000 / 6126 | Average loss: 1.9377
+Epoch: 4 | Training: 3100 / 6126 | Average loss: 1.9481
+Epoch: 4 | Training: 3200 / 6126 | Average loss: 1.9472
+Epoch: 4 | Training: 3300 / 6126 | Average loss: 1.9633
+Epoch: 4 | Training: 3400 / 6126 | Average loss: 1.9765
+Epoch: 4 | Training: 3500 / 6126 | Average loss: 1.9604
+Epoch: 4 | Training: 3600 / 6126 | Average loss: 1.9525
+Epoch: 4 | Training: 3700 / 6126 | Average loss: 1.9601
+Epoch: 4 | Training: 3800 / 6126 | Average loss: 1.9641
+Epoch: 4 | Training: 3900 / 6126 | Average loss: 1.9642
+Epoch: 4 | Training: 4000 / 6126 | Average loss: 1.9662
+Epoch: 4 | Training: 4100 / 6126 | Average loss: 1.9643
+Epoch: 4 | Training: 4200 / 6126 | Average loss: 1.969
+Epoch: 4 | Training: 4300 / 6126 | Average loss: 1.9706
+Epoch: 4 | Training: 4400 / 6126 | Average loss: 1.9695
+Epoch: 4 | Training: 4500 / 6126 | Average loss: 1.968
+Epoch: 4 | Training: 4600 / 6126 | Average loss: 1.9571
+Epoch: 4 | Training: 4700 / 6126 | Average loss: 1.954
+Epoch: 4 | Training: 4800 / 6126 | Average loss: 1.9526
+Epoch: 4 | Training: 4900 / 6126 | Average loss: 1.9492
+Epoch: 4 | Training: 5000 / 6126 | Average loss: 1.9473
+Epoch: 4 | Training: 5100 / 6126 | Average loss: 1.9445
+Epoch: 4 | Training: 5200 / 6126 | Average loss: 1.9348
+Epoch: 4 | Training: 5300 / 6126 | Average loss: 1.9263
+Epoch: 4 | Training: 5400 / 6126 | Average loss: 1.9231
+Epoch: 4 | Training: 5500 / 6126 | Average loss: 1.9241
+Epoch: 4 | Training: 5600 / 6126 | Average loss: 1.9218
+Epoch: 4 | Training: 5700 / 6126 | Average loss: 1.92
+Epoch: 4 | Training: 5800 / 6126 | Average loss: 1.9136
+Epoch: 4 | Training: 5900 / 6126 | Average loss: 1.9126
+Epoch: 4 | Training: 6000 / 6126 | Average loss: 1.9195
+Epoch: 4 | Training: 6100 / 6126 | Average loss: 1.9159
+Epoch: 4
+Average loss: 1.9235195630090385
+
+Epoch: 4
+Validation Macro F1: 0.5718609725128315
+              precision    recall  f1-score   support
+
+          no       0.65      0.88      0.74       436
+         yes       0.62      0.29      0.40       295
+
+    accuracy                           0.64       731
+   macro avg       0.63      0.59      0.57       731
+weighted avg       0.64      0.64      0.61       731
+
+Best model saved
+Epoch: 5 | Training: 100 / 6126 | Average loss: 1.4568
+Epoch: 5 | Training: 200 / 6126 | Average loss: 1.9024
+Epoch: 5 | Training: 300 / 6126 | Average loss: 1.7827
+Epoch: 5 | Training: 400 / 6126 | Average loss: 1.956
+Epoch: 5 | Training: 500 / 6126 | Average loss: 1.9038
+Epoch: 5 | Training: 600 / 6126 | Average loss: 1.8443
+Epoch: 5 | Training: 700 / 6126 | Average loss: 1.8118
+Epoch: 5 | Training: 800 / 6126 | Average loss: 1.8277
+Epoch: 5 | Training: 900 / 6126 | Average loss: 1.7995
+Epoch: 5 | Training: 1000 / 6126 | Average loss: 1.8047
+Epoch: 5 | Training: 1100 / 6126 | Average loss: 1.8235
+Epoch: 5 | Training: 1200 / 6126 | Average loss: 1.8814
+Epoch: 5 | Training: 1300 / 6126 | Average loss: 1.8642
+Epoch: 5 | Training: 1400 / 6126 | Average loss: 1.8344
+Epoch: 5 | Training: 1500 / 6126 | Average loss: 1.8649
+Epoch: 5 | Training: 1600 / 6126 | Average loss: 1.8543
+Epoch: 5 | Training: 1700 / 6126 | Average loss: 1.8389
+Epoch: 5 | Training: 1800 / 6126 | Average loss: 1.8492
+Epoch: 5 | Training: 1900 / 6126 | Average loss: 1.829
+Epoch: 5 | Training: 2000 / 6126 | Average loss: 1.8507
+Epoch: 5 | Training: 2100 / 6126 | Average loss: 1.84
+Epoch: 5 | Training: 2200 / 6126 | Average loss: 1.8326
+Epoch: 5 | Training: 2300 / 6126 | Average loss: 1.8335
+Epoch: 5 | Training: 2400 / 6126 | Average loss: 1.8173
+Epoch: 5 | Training: 2500 / 6126 | Average loss: 1.8128
+Epoch: 5 | Training: 2600 / 6126 | Average loss: 1.8076
+Epoch: 5 | Training: 2700 / 6126 | Average loss: 1.8183
+Epoch: 5 | Training: 2800 / 6126 | Average loss: 1.8151
+Epoch: 5 | Training: 2900 / 6126 | Average loss: 1.7942
+Epoch: 5 | Training: 3000 / 6126 | Average loss: 1.8119
+Epoch: 5 | Training: 3100 / 6126 | Average loss: 1.8109
+Epoch: 5 | Training: 3200 / 6126 | Average loss: 1.811
+Epoch: 5 | Training: 3300 / 6126 | Average loss: 1.8269
+Epoch: 5 | Training: 3400 / 6126 | Average loss: 1.8383
+Epoch: 5 | Training: 3500 / 6126 | Average loss: 1.8346
+Epoch: 5 | Training: 3600 / 6126 | Average loss: 1.8332
+Epoch: 5 | Training: 3700 / 6126 | Average loss: 1.8264
+Epoch: 5 | Training: 3800 / 6126 | Average loss: 1.8283
+Epoch: 5 | Training: 3900 / 6126 | Average loss: 1.8096
+Epoch: 5 | Training: 4000 / 6126 | Average loss: 1.8078
+Epoch: 5 | Training: 4100 / 6126 | Average loss: 1.8119
+Epoch: 5 | Training: 4200 / 6126 | Average loss: 1.8107
+Epoch: 5 | Training: 4300 / 6126 | Average loss: 1.8057
+Epoch: 5 | Training: 4400 / 6126 | Average loss: 1.8087
+Epoch: 5 | Training: 4500 / 6126 | Average loss: 1.8046
+Epoch: 5 | Training: 4600 / 6126 | Average loss: 1.7979
+Epoch: 5 | Training: 4700 / 6126 | Average loss: 1.8065
+Epoch: 5 | Training: 4800 / 6126 | Average loss: 1.8188
+Epoch: 5 | Training: 4900 / 6126 | Average loss: 1.8243
+Epoch: 5 | Training: 5000 / 6126 | Average loss: 1.8145
+Epoch: 5 | Training: 5100 / 6126 | Average loss: 1.8201
+Epoch: 5 | Training: 5200 / 6126 | Average loss: 1.8225
+Epoch: 5 | Training: 5300 / 6126 | Average loss: 1.8338
+Epoch: 5 | Training: 5400 / 6126 | Average loss: 1.8269
+Epoch: 5 | Training: 5500 / 6126 | Average loss: 1.8223
+Epoch: 5 | Training: 5600 / 6126 | Average loss: 1.8206
+Epoch: 5 | Training: 5700 / 6126 | Average loss: 1.8194
+Epoch: 5 | Training: 5800 / 6126 | Average loss: 1.8227
+Epoch: 5 | Training: 5900 / 6126 | Average loss: 1.8347
+Epoch: 5 | Training: 6000 / 6126 | Average loss: 1.8391
+Epoch: 5 | Training: 6100 / 6126 | Average loss: 1.8462
+Epoch: 5
+Average loss: 1.845520727486301
+
+Epoch: 5
+Validation Macro F1: 0.5333896554961044
+              precision    recall  f1-score   support
+
+          no       0.63      0.90      0.74       436
+         yes       0.61      0.22      0.32       295
+
+    accuracy                           0.63       731
+   macro avg       0.62      0.56      0.53       731
+weighted avg       0.62      0.63      0.57       731
+
+No improvement: 1
+Epoch: 6 | Training: 100 / 6126 | Average loss: 1.7729
+Epoch: 6 | Training: 200 / 6126 | Average loss: 1.7917
+Epoch: 6 | Training: 300 / 6126 | Average loss: 1.8042
+Epoch: 6 | Training: 400 / 6126 | Average loss: 1.7267
+Epoch: 6 | Training: 500 / 6126 | Average loss: 1.7116
+Epoch: 6 | Training: 600 / 6126 | Average loss: 1.6341
+Epoch: 6 | Training: 700 / 6126 | Average loss: 1.7361
+Epoch: 6 | Training: 800 / 6126 | Average loss: 1.7003
+Epoch: 6 | Training: 900 / 6126 | Average loss: 1.7542
+Epoch: 6 | Training: 1000 / 6126 | Average loss: 1.8294
+Epoch: 6 | Training: 1100 / 6126 | Average loss: 1.7612
+Epoch: 6 | Training: 1200 / 6126 | Average loss: 1.7669
+Epoch: 6 | Training: 1300 / 6126 | Average loss: 1.7626
+Epoch: 6 | Training: 1400 / 6126 | Average loss: 1.7954
+Epoch: 6 | Training: 1500 / 6126 | Average loss: 1.7827
+Epoch: 6 | Training: 1600 / 6126 | Average loss: 1.7756
+Epoch: 6 | Training: 1700 / 6126 | Average loss: 1.7404
+Epoch: 6 | Training: 1800 / 6126 | Average loss: 1.7707
+Epoch: 6 | Training: 1900 / 6126 | Average loss: 1.7634
+Epoch: 6 | Training: 2000 / 6126 | Average loss: 1.7898
+Epoch: 6 | Training: 2100 / 6126 | Average loss: 1.7706
+Epoch: 6 | Training: 2200 / 6126 | Average loss: 1.7695
+Epoch: 6 | Training: 2300 / 6126 | Average loss: 1.7668
+Epoch: 6 | Training: 2400 / 6126 | Average loss: 1.7595
+Epoch: 6 | Training: 2500 / 6126 | Average loss: 1.7656
+Epoch: 6 | Training: 2600 / 6126 | Average loss: 1.7603
+Epoch: 6 | Training: 2700 / 6126 | Average loss: 1.7557
+Epoch: 6 | Training: 2800 / 6126 | Average loss: 1.7865
+Epoch: 6 | Training: 2900 / 6126 | Average loss: 1.7755
+Epoch: 6 | Training: 3000 / 6126 | Average loss: 1.7871
+Epoch: 6 | Training: 3100 / 6126 | Average loss: 1.7766
+Epoch: 6 | Training: 3200 / 6126 | Average loss: 1.7958
+Epoch: 6 | Training: 3300 / 6126 | Average loss: 1.7787
+Epoch: 6 | Training: 3400 / 6126 | Average loss: 1.7749
+Epoch: 6 | Training: 3500 / 6126 | Average loss: 1.7846
+Epoch: 6 | Training: 3600 / 6126 | Average loss: 1.7846
+Epoch: 6 | Training: 3700 / 6126 | Average loss: 1.7888
+Epoch: 6 | Training: 3800 / 6126 | Average loss: 1.7897
+Epoch: 6 | Training: 3900 / 6126 | Average loss: 1.7992
+Epoch: 6 | Training: 4000 / 6126 | Average loss: 1.8092
+Epoch: 6 | Training: 4100 / 6126 | Average loss: 1.8164
+Epoch: 6 | Training: 4200 / 6126 | Average loss: 1.8081
+Epoch: 6 | Training: 4300 / 6126 | Average loss: 1.8047
+Epoch: 6 | Training: 4400 / 6126 | Average loss: 1.8163
+Epoch: 6 | Training: 4500 / 6126 | Average loss: 1.811
+Epoch: 6 | Training: 4600 / 6126 | Average loss: 1.8104
+Epoch: 6 | Training: 4700 / 6126 | Average loss: 1.8258
+Epoch: 6 | Training: 4800 / 6126 | Average loss: 1.8203
+Epoch: 6 | Training: 4900 / 6126 | Average loss: 1.8236
+Epoch: 6 | Training: 5000 / 6126 | Average loss: 1.844
+Epoch: 6 | Training: 5100 / 6126 | Average loss: 1.8455
+Epoch: 6 | Training: 5200 / 6126 | Average loss: 1.8381
+Epoch: 6 | Training: 5300 / 6126 | Average loss: 1.8218
+Epoch: 6 | Training: 5400 / 6126 | Average loss: 1.8259
+Epoch: 6 | Training: 5500 / 6126 | Average loss: 1.8316
+Epoch: 6 | Training: 5600 / 6126 | Average loss: 1.8206
+Epoch: 6 | Training: 5700 / 6126 | Average loss: 1.8144
+Epoch: 6 | Training: 5800 / 6126 | Average loss: 1.8206
+Epoch: 6 | Training: 5900 / 6126 | Average loss: 1.8105
+Epoch: 6 | Training: 6000 / 6126 | Average loss: 1.8187
+Epoch: 6 | Training: 6100 / 6126 | Average loss: 1.8228
+Epoch: 6
+Average loss: 1.8279818357397288
+
+Epoch: 6
+Validation Macro F1: 0.5975949697452194
+              precision    recall  f1-score   support
+
+          no       0.66      0.87      0.75       436
+         yes       0.64      0.34      0.44       295
+
+    accuracy                           0.66       731
+   macro avg       0.65      0.61      0.60       731
+weighted avg       0.65      0.66      0.63       731
+
+Best model saved
+Epoch: 7 | Training: 100 / 6126 | Average loss: 1.4667
+Epoch: 7 | Training: 200 / 6126 | Average loss: 1.477
+Epoch: 7 | Training: 300 / 6126 | Average loss: 1.6363
+Epoch: 7 | Training: 400 / 6126 | Average loss: 1.5921
+Epoch: 7 | Training: 500 / 6126 | Average loss: 1.6067
+Epoch: 7 | Training: 600 / 6126 | Average loss: 1.6104
+Epoch: 7 | Training: 700 / 6126 | Average loss: 1.5622
+Epoch: 7 | Training: 800 / 6126 | Average loss: 1.5837
+Epoch: 7 | Training: 900 / 6126 | Average loss: 1.6508
+Epoch: 7 | Training: 1000 / 6126 | Average loss: 1.6612
+Epoch: 7 | Training: 1100 / 6126 | Average loss: 1.6941
+Epoch: 7 | Training: 1200 / 6126 | Average loss: 1.6677
+Epoch: 7 | Training: 1300 / 6126 | Average loss: 1.6454
+Epoch: 7 | Training: 1400 / 6126 | Average loss: 1.6767
+Epoch: 7 | Training: 1500 / 6126 | Average loss: 1.6924
+Epoch: 7 | Training: 1600 / 6126 | Average loss: 1.6913
+Epoch: 7 | Training: 1700 / 6126 | Average loss: 1.7267
+Epoch: 7 | Training: 1800 / 6126 | Average loss: 1.7329
+Epoch: 7 | Training: 1900 / 6126 | Average loss: 1.7117
+Epoch: 7 | Training: 2000 / 6126 | Average loss: 1.6986
+Epoch: 7 | Training: 2100 / 6126 | Average loss: 1.7137
+Epoch: 7 | Training: 2200 / 6126 | Average loss: 1.6961
+Epoch: 7 | Training: 2300 / 6126 | Average loss: 1.6934
+Epoch: 7 | Training: 2400 / 6126 | Average loss: 1.7115
+Epoch: 7 | Training: 2500 / 6126 | Average loss: 1.7132
+Epoch: 7 | Training: 2600 / 6126 | Average loss: 1.6938
+Epoch: 7 | Training: 2700 / 6126 | Average loss: 1.7109
+Epoch: 7 | Training: 2800 / 6126 | Average loss: 1.7093
+Epoch: 7 | Training: 2900 / 6126 | Average loss: 1.7192
+Epoch: 7 | Training: 3000 / 6126 | Average loss: 1.7242
+Epoch: 7 | Training: 3100 / 6126 | Average loss: 1.7103
+Epoch: 7 | Training: 3200 / 6126 | Average loss: 1.7156
+Epoch: 7 | Training: 3300 / 6126 | Average loss: 1.7011
+Epoch: 7 | Training: 3400 / 6126 | Average loss: 1.6945
+Epoch: 7 | Training: 3500 / 6126 | Average loss: 1.7111
+Epoch: 7 | Training: 3600 / 6126 | Average loss: 1.7227
+Epoch: 7 | Training: 3700 / 6126 | Average loss: 1.7162
+Epoch: 7 | Training: 3800 / 6126 | Average loss: 1.7373
+Epoch: 7 | Training: 3900 / 6126 | Average loss: 1.748
+Epoch: 7 | Training: 4000 / 6126 | Average loss: 1.7597
+Epoch: 7 | Training: 4100 / 6126 | Average loss: 1.7509
+Epoch: 7 | Training: 4200 / 6126 | Average loss: 1.7632
+Epoch: 7 | Training: 4300 / 6126 | Average loss: 1.7612
+Epoch: 7 | Training: 4400 / 6126 | Average loss: 1.7634
+Epoch: 7 | Training: 4500 / 6126 | Average loss: 1.7631
+Epoch: 7 | Training: 4600 / 6126 | Average loss: 1.7593
+Epoch: 7 | Training: 4700 / 6126 | Average loss: 1.768
+Epoch: 7 | Training: 4800 / 6126 | Average loss: 1.7675
+Epoch: 7 | Training: 4900 / 6126 | Average loss: 1.7589
+Epoch: 7 | Training: 5000 / 6126 | Average loss: 1.7566
+Epoch: 7 | Training: 5100 / 6126 | Average loss: 1.7514
+Epoch: 7 | Training: 5200 / 6126 | Average loss: 1.7552
+Epoch: 7 | Training: 5300 / 6126 | Average loss: 1.7575
+Epoch: 7 | Training: 5400 / 6126 | Average loss: 1.7774
+Epoch: 7 | Training: 5500 / 6126 | Average loss: 1.7838
+Epoch: 7 | Training: 5600 / 6126 | Average loss: 1.7802
+Epoch: 7 | Training: 5700 / 6126 | Average loss: 1.7862
+Epoch: 7 | Training: 5800 / 6126 | Average loss: 1.7872
+Epoch: 7 | Training: 5900 / 6126 | Average loss: 1.7817
+Epoch: 7 | Training: 6000 / 6126 | Average loss: 1.7829
+Epoch: 7 | Training: 6100 / 6126 | Average loss: 1.7818
+Epoch: 7
+Average loss: 1.784266682447654
+
+Epoch: 7
+Validation Macro F1: 0.5739297553115598
+              precision    recall  f1-score   support
+
+          no       0.65      0.89      0.75       436
+         yes       0.63      0.29      0.40       295
+
+    accuracy                           0.65       731
+   macro avg       0.64      0.59      0.57       731
+weighted avg       0.64      0.65      0.61       731
+
+No improvement: 1
+Epoch: 8 | Training: 100 / 6126 | Average loss: 1.5098
+Epoch: 8 | Training: 200 / 6126 | Average loss: 1.7688
+Epoch: 8 | Training: 300 / 6126 | Average loss: 1.7055
+Epoch: 8 | Training: 400 / 6126 | Average loss: 1.6719
+Epoch: 8 | Training: 500 / 6126 | Average loss: 1.717
+Epoch: 8 | Training: 600 / 6126 | Average loss: 1.7076
+Epoch: 8 | Training: 700 / 6126 | Average loss: 1.7229
+Epoch: 8 | Training: 800 / 6126 | Average loss: 1.7478
+Epoch: 8 | Training: 900 / 6126 | Average loss: 1.8289
+Epoch: 8 | Training: 1000 / 6126 | Average loss: 1.8231
+Epoch: 8 | Training: 1100 / 6126 | Average loss: 1.8628
+Epoch: 8 | Training: 1200 / 6126 | Average loss: 1.8644
+Epoch: 8 | Training: 1300 / 6126 | Average loss: 1.8232
+Epoch: 8 | Training: 1400 / 6126 | Average loss: 1.8399
+Epoch: 8 | Training: 1500 / 6126 | Average loss: 1.8133
+Epoch: 8 | Training: 1600 / 6126 | Average loss: 1.8075
+Epoch: 8 | Training: 1700 / 6126 | Average loss: 1.8331
+Epoch: 8 | Training: 1800 / 6126 | Average loss: 1.8118
+Epoch: 8 | Training: 1900 / 6126 | Average loss: 1.8172
+Epoch: 8 | Training: 2000 / 6126 | Average loss: 1.8226
+Epoch: 8 | Training: 2100 / 6126 | Average loss: 1.8044
+Epoch: 8 | Training: 2200 / 6126 | Average loss: 1.7884
+Epoch: 8 | Training: 2300 / 6126 | Average loss: 1.794
+Epoch: 8 | Training: 2400 / 6126 | Average loss: 1.8018
+Epoch: 8 | Training: 2500 / 6126 | Average loss: 1.7957
+Epoch: 8 | Training: 2600 / 6126 | Average loss: 1.8107
+Epoch: 8 | Training: 2700 / 6126 | Average loss: 1.7969
+Epoch: 8 | Training: 2800 / 6126 | Average loss: 1.8066
+Epoch: 8 | Training: 2900 / 6126 | Average loss: 1.814
+Epoch: 8 | Training: 3000 / 6126 | Average loss: 1.8191
+Epoch: 8 | Training: 3100 / 6126 | Average loss: 1.7971
+Epoch: 8 | Training: 3200 / 6126 | Average loss: 1.808
+Epoch: 8 | Training: 3300 / 6126 | Average loss: 1.7912
+Epoch: 8 | Training: 3400 / 6126 | Average loss: 1.8005
+Epoch: 8 | Training: 3500 / 6126 | Average loss: 1.7978
+Epoch: 8 | Training: 3600 / 6126 | Average loss: 1.8033
+Epoch: 8 | Training: 3700 / 6126 | Average loss: 1.7985
+Epoch: 8 | Training: 3800 / 6126 | Average loss: 1.7967
+Epoch: 8 | Training: 3900 / 6126 | Average loss: 1.791
+Epoch: 8 | Training: 4000 / 6126 | Average loss: 1.7793
+Epoch: 8 | Training: 4100 / 6126 | Average loss: 1.7813
+Epoch: 8 | Training: 4200 / 6126 | Average loss: 1.7847
+Epoch: 8 | Training: 4300 / 6126 | Average loss: 1.7819
+Epoch: 8 | Training: 4400 / 6126 | Average loss: 1.776
+Epoch: 8 | Training: 4500 / 6126 | Average loss: 1.7785
+Epoch: 8 | Training: 4600 / 6126 | Average loss: 1.7882
+Epoch: 8 | Training: 4700 / 6126 | Average loss: 1.7879
+Epoch: 8 | Training: 4800 / 6126 | Average loss: 1.781
+Epoch: 8 | Training: 4900 / 6126 | Average loss: 1.7719
+Epoch: 8 | Training: 5000 / 6126 | Average loss: 1.7707
+Epoch: 8 | Training: 5100 / 6126 | Average loss: 1.7675
+Epoch: 8 | Training: 5200 / 6126 | Average loss: 1.7611
+Epoch: 8 | Training: 5300 / 6126 | Average loss: 1.7789
+Epoch: 8 | Training: 5400 / 6126 | Average loss: 1.7755
+Epoch: 8 | Training: 5500 / 6126 | Average loss: 1.7767
+Epoch: 8 | Training: 5600 / 6126 | Average loss: 1.7678
+Epoch: 8 | Training: 5700 / 6126 | Average loss: 1.7649
+Epoch: 8 | Training: 5800 / 6126 | Average loss: 1.7626
+Epoch: 8 | Training: 5900 / 6126 | Average loss: 1.7635
+Epoch: 8 | Training: 6000 / 6126 | Average loss: 1.7599
+Epoch: 8 | Training: 6100 / 6126 | Average loss: 1.748
+Epoch: 8
+Average loss: 1.7482167738419132
+
+Epoch: 8
+Validation Macro F1: 0.5603921268142947
+              precision    recall  f1-score   support
+
+          no       0.64      0.91      0.75       436
+         yes       0.66      0.25      0.37       295
+
+    accuracy                           0.65       731
+   macro avg       0.65      0.58      0.56       731
+weighted avg       0.65      0.65      0.60       731
+
+No improvement: 2
+
+Best epoch: 6
+Best validation Macro F1: 0.5975949697452194
+
+Language: English
+Test Macro F1: 0.6653217011995638
+              precision    recall  f1-score   support
+
+          no       0.72      0.77      0.74       203
+         yes       0.62      0.56      0.59       138
+
+    accuracy                           0.68       341
+   macro avg       0.67      0.66      0.67       341
+weighted avg       0.68      0.68      0.68       341
+
+
+Language: Italian
+Test Macro F1: 0.4606661190747463
+              precision    recall  f1-score   support
+
+          no       0.76      1.00      0.87       224
+         yes       1.00      0.03      0.05        71
+
+    accuracy                           0.77       295
+   macro avg       0.88      0.51      0.46       295
+weighted avg       0.82      0.77      0.67       295
+
+
+Language: Dutch
+Test Macro F1: 0.572139303482587
+              precision    recall  f1-score   support
+
+          no       0.69      0.92      0.79        86
+         yes       0.63      0.25      0.36        48
+
+    accuracy                           0.68       134
+   macro avg       0.66      0.58      0.57       134
+weighted avg       0.67      0.68      0.63       134
+
+
+Language: Combined
+Test Macro F1: 0.6297073507681277
+              precision    recall  f1-score   support
+
+          no       0.73      0.89      0.81       513
+         yes       0.63      0.35      0.45       257
+
+    accuracy                           0.71       770
+   macro avg       0.68      0.62      0.63       770
+weighted avg       0.70      0.71      0.69       770
+

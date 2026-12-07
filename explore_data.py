@@ -1,5 +1,4 @@
 
-# test test 
 #StereoQueerEval_id, yt_title, yt_description, yt_comment, stereotype(yes, no), hate_speech(no, yes_implicit, yes_explicit), target
 
 import pandas as pd
@@ -13,6 +12,7 @@ data_it = pd.read_csv("StereoQueerEval_training/StereoQueerEval_IT_training.tsv"
 
 #dutch 
 data_nl = pd.read_csv("StereoQueerEval_training/StereoQueerEval_NL_training.tsv", sep="\t")
+
 
 #count number of row
 print("EN:", len(data_eng))
@@ -68,8 +68,6 @@ print(data_it[["char_count", "word_count", "uppercase_count", "lowercase_count",
 print(data_nl[["char_count", "word_count", "uppercase_count", "lowercase_count", "exclamation_count", "question_count"]].head())
 
 #sensimental score, removed bc doesn't work well for italian and dutch
-#from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
-#sentiment_analyzer = SentimentIntensityAnalyzer()
 
 #compare features for yes and no
 print("EN:", data_eng.groupby("stereotype").mean(numeric_only=True))
@@ -78,5 +76,11 @@ print("NL:", data_nl.groupby("stereotype").mean(numeric_only=True))
 
 #notes
 #stereotype comments tend to be longer in every language 
-#exclaimation marks not really matter so might excluded that 
-#we will include char_count, question_count for now* 
+#exclaimation marks not really matter so might excluded that  
+
+#Persian 
+data_fa = pd.read_csv("StereoQueerEval_FA_development.tsv", sep="\t")
+
+print("FA:", len(data_fa))
+print("FA:", data_fa["stereotype"].value_counts())
+print(data_fa.isnull().sum())

@@ -22,7 +22,6 @@ train_eng_idx, val_eng_idx = next(splitter.split(data_eng, groups=groups_eng))
 train_it_idx, val_it_idx = next(splitter.split(data_it, groups= groups_it))
 train_nl_idx, val_nl_idx = next(splitter.split(data_nl, groups =groups_nl))
 
-#training and validation data
 train_eng = data_eng.iloc[train_eng_idx]
 val_eng = data_eng.iloc[val_eng_idx]
 
@@ -58,7 +57,6 @@ val_nl = val_nl.iloc[new_val_nl_idx]
 print("EN training:", len(train_eng))
 print("EN validation:", len(val_eng))
 print("EN test:", len(test_eng))
-
 print("IT training:", len(train_it))
 print("IT validation:", len(val_it))
 print("IT test:", len(test_it))
