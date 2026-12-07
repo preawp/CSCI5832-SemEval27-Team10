@@ -1,0 +1,64 @@
+EN training: 2367
+EN validation: 281
+EN test: 341
+IT training: 1859
+IT validation: 246
+IT test: 295
+NL training: 1900
+NL validation: 204
+NL test: 134
+EN validation: 622
+IT validation: 541
+NL validation: 338
+Combined validation: 1501
+Some weights of Qwen2ForSequenceClassification were not initialized from the model checkpoint at Qwen/Qwen2.5-0.5B-Instruct and are newly initialized: ['score.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Device: mps
+
+Language: English
+Shared validation Macro F1: 0.7059241474578912
+              precision    recall  f1-score   support
+
+          no       0.74      0.76      0.75       351
+         yes       0.68      0.65      0.66       271
+
+    accuracy                           0.71       622
+   macro avg       0.71      0.71      0.71       622
+weighted avg       0.71      0.71      0.71       622
+
+
+Language: Italian
+Shared validation Macro F1: 0.6136960427511863
+              precision    recall  f1-score   support
+
+          no       0.81      0.91      0.86       418
+         yes       0.49      0.29      0.37       123
+
+    accuracy                           0.77       541
+   macro avg       0.65      0.60      0.61       541
+weighted avg       0.74      0.77      0.75       541
+
+
+Language: Dutch
+Shared validation Macro F1: 0.593520090548953
+              precision    recall  f1-score   support
+
+          no       0.61      0.66      0.63       180
+         yes       0.58      0.53      0.55       158
+
+    accuracy                           0.60       338
+   macro avg       0.59      0.59      0.59       338
+weighted avg       0.60      0.60      0.60       338
+
+
+Language: Combined
+Shared validation Macro F1: 0.6757351135598082
+              precision    recall  f1-score   support
+
+          no       0.75      0.81      0.78       949
+         yes       0.62      0.54      0.57       552
+
+    accuracy                           0.71      1501
+   macro avg       0.68      0.67      0.68      1501
+weighted avg       0.70      0.71      0.70      1501
+

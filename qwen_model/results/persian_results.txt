@@ -1,0 +1,15 @@
+Persian examples: 100
+Some weights of Qwen2ForSequenceClassification were not initialized from the model checkpoint at Qwen/Qwen2.5-0.5B-Instruct and are newly initialized: ['score.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+Persian results:
+Macro F1: 0.46013289036544847
+              precision    recall  f1-score   support
+
+          no       0.77      0.95      0.85        77
+         yes       0.20      0.04      0.07        23
+
+    accuracy                           0.74       100
+   macro avg       0.48      0.50      0.46       100
+weighted avg       0.64      0.74      0.67       100
+

@@ -1,0 +1,6 @@
+
+*.tsv
+*.zip
+StereoQueerEval_training/
+.venv/
+__pycache__/
