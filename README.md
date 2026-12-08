@@ -35,7 +35,7 @@ The datasets are not included in this repository, must be obtained from the task
 ## Repository Structure
 
 - `qwen_model/`: Qwen training code, evaluation scripts, and experiment results.
-- `xlm_roberta/`: XLM-RoBERTa training code, evaluation scripts, and experiment results.
+- `xlm-roberta/`: XLM-RoBERTa training code, evaluation scripts, and experiment results.
 
 ## XLM-RoBERTa Model
 
